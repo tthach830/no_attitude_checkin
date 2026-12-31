@@ -62,8 +62,8 @@ const shadowCssConverted = shadowCssRaw.replace(/(\d*\.?\d+)rem\b/g, (_match, nu
 });
 
 const shadowOverrides = `
-:host{display:block;width:100%;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;text-align:left;color:#0f172a;-webkit-tap-highlight-color:transparent;}
-.min-h-screen{min-height:620px!important;border-radius:16px;overflow:hidden;border:1px solid rgba(138,44,226,0.2);box-shadow:0 4px 20px rgba(138,44,226,0.08);}
+:host{display:block;width:100%;font-family:"Work Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;text-align:left;color:#0f172a;-webkit-tap-highlight-color:transparent;}
+.min-h-screen{min-height:620px!important;border-radius:16px;overflow:hidden;border:1px solid rgba(138,44,226,0.22);box-shadow:0 4px 20px rgba(138,44,226,0.08);}
 header.sticky.top-0{position:relative!important;top:auto!important;z-index:10!important;}
 .fixed.inset-0{z-index:99999!important;}
 `.trim();
@@ -89,7 +89,7 @@ const html = `<!--
   Regenerate after app updates with: npm run build:squarespace
 -->
 <style>${safePropertyCss}#no-attitude-checkin-sqsp{width:100%;display:block;}</style>
-<div id="no-attitude-checkin-sqsp"><div style="padding:32px;text-align:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#6E1FC2;">Loading No Attitude Check-In...</div></div>
+<div id="no-attitude-checkin-sqsp"><div style="padding:32px;text-align:center;font-family:'Work Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#8A2CE2;">Loading No Attitude Check-In...</div></div>
 <template id="naci-sqsp-css"><style>${safeShadowCss}</style></template>
 <script type="module">
 ${safeJs}

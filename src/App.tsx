@@ -60,12 +60,12 @@ const STORAGE_ADMIN_PASSWORD_KEY = 'no_attitude_admin_password_v1';
 const ADMIN_DEFAULT_PASSWORD = 'admin';
 
 const DIVISION_BADGE_COLORS = [
-  'bg-[#F3E8FF] text-[#6B21A8] border-[#D8B4FE]',
-  'bg-[#E0FBF7] text-[#0F766E] border-[#99F6E4]',
-  'bg-[#FFE4F3] text-[#BE185D] border-[#FBCFE8]',
-  'bg-[#FEF3C7] text-[#B45309] border-[#FDE68A]',
-  'bg-[#E0E7FF] text-[#3730A3] border-[#C7D2FE]',
-  'bg-[#FFEDD5] text-[#C2410C] border-[#FED7AA]',
+  'bg-[#8A2CE2]/10 text-[#8A2CE2] border-[#8A2CE2]/30',
+  'bg-[#3EE0CF]/20 text-[#0B7C71] border-[#3EE0CF]',
+  'bg-[#FF1492]/10 text-[#FF1492] border-[#FF1492]/35',
+  'bg-amber-100 text-amber-800 border-amber-300',
+  'bg-purple-100 text-[#8A2CE2] border-purple-300',
+  'bg-pink-100 text-[#D40F79] border-pink-300',
 ];
 
 export function App() {
@@ -1093,30 +1093,30 @@ export function App() {
         </div>
       )}
 
-      {/* Header — Mobile-First Compact Layout */}
-      <header className="bg-gradient-to-r from-[#4E138A] via-[#6E1FC2] to-[#8A2CE2] text-white pt-safe sticky top-0 z-30 shadow-md">
+      {/* Header — Mobile-First Bright No Attitudes Theme */}
+      <header className="bg-[#F8F7F1] text-[#8A2CE2] pt-safe sticky top-0 z-30 shadow-xs border-b border-[#8A2CE2]/20">
         <div className="max-w-5xl mx-auto px-3 sm:px-4 pt-2.5 pb-2">
           {/* Row 1: Title on a line by itself */}
-          <div className="flex items-center justify-between gap-2 pb-2 border-b border-white/15">
+          <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#8A2CE2]/15">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#3EE0CF]/20 border border-[#3EE0CF]/50 flex items-center justify-center text-[#3EE0CF] shrink-0">
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#3EE0CF] flex items-center justify-center text-white shrink-0 shadow-xs">
                 <UserCheck className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
               <div className="min-w-0">
                 <button
                   onClick={() => (isAdmin ? setShowSaveTournamentModal(true) : setShowAdminLoginModal(true))}
-                  className="text-left font-black tracking-tight text-white hover:text-[#3EE0CF] transition flex items-center gap-1.5 cursor-pointer text-base sm:text-xl leading-tight"
+                  className="text-left font-extrabold tracking-tight text-[#8A2CE2] hover:text-[#FF1492] transition flex items-center gap-1.5 cursor-pointer text-base sm:text-xl leading-tight"
                   title={isAdmin ? "Click to rename tournament or save settings" : "Admin Login to Edit Tournament"}
                 >
                   <span className="truncate">{tournamentName}</span>
-                  {isAdmin && <Edit3 className="w-3.5 h-3.5 text-purple-200 shrink-0" />}
+                  {isAdmin && <Edit3 className="w-3.5 h-3.5 text-[#8A2CE2]/60 shrink-0" />}
                 </button>
               </div>
             </div>
 
             <div className="flex items-center gap-1.5 shrink-0">
               <span
-                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#3EE0CF]/20 text-[#9AF7EE] border border-[#3EE0CF]/45 shrink-0"
+                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#3EE0CF]/20 text-[#0B7C71] border border-[#3EE0CF] shrink-0"
                 title={`Live Sync Active • SQLite synced (${sqliteRowCount} rows) • Last saved at ${new Date(lastSavedAt).toLocaleTimeString()}`}
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-[#3EE0CF] animate-pulse" />
@@ -1127,16 +1127,16 @@ export function App() {
 
           {/* Row 2: Roster Stats on Left | Action Controls on Right */}
           <div className="flex items-center justify-between gap-2 pt-2 pb-0.5 flex-wrap sm:flex-nowrap">
-            <div className="flex items-center gap-1.5 text-xs text-purple-200 font-medium">
-              <span className="font-bold text-white">{divisionsList.length} Divs</span>
+            <div className="flex items-center gap-1.5 text-xs text-[#8A2CE2]/75 font-medium">
+              <span className="font-extrabold text-[#8A2CE2]">{divisionsList.length} Divs</span>
               <span>•</span>
-              <span className="font-bold text-white">{teams.length} Teams</span>
+              <span className="font-extrabold text-[#8A2CE2]">{teams.length} Teams</span>
               <span>•</span>
-              <span className="text-[#3EE0CF] font-bold">{totalCourtsAvailable} Courts</span>
+              <span className="text-[#FF1492] font-extrabold">{totalCourtsAvailable} Courts</span>
               {sqliteRowCount > 0 && (
                 <>
                   <span>•</span>
-                  <span className="text-[#FBCFE8] font-semibold">SQLite: {sqliteRowCount}</span>
+                  <span className="text-[#0B7C71] font-bold">SQLite: {sqliteRowCount}</span>
                 </>
               )}
             </div>
@@ -1147,10 +1147,10 @@ export function App() {
                 /* Player / Viewer View: Only Admin Login Button */
                 <button
                   onClick={() => setShowAdminLoginModal(true)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#3A0D6B]/85 hover:bg-[#2E0A59] active:scale-95 text-xs font-semibold text-white border border-purple-300/35 transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-[#8A2CE2] active:scale-95 text-xs font-bold text-[#8A2CE2] hover:text-white border border-[#8A2CE2] transition cursor-pointer"
                   title="Admin Access (Upload CSVs, Courts, Save, SQLite)"
                 >
-                  <Lock className="w-3.5 h-3.5 text-[#3EE0CF]" />
+                  <Lock className="w-3.5 h-3.5" />
                   <span>Admin</span>
                 </button>
               ) : (
@@ -1158,16 +1158,16 @@ export function App() {
                 <>
                   <button
                     onClick={() => setShowAdminLoginModal(true)}
-                    className="inline-flex items-center gap-1 px-2 py-1.5 rounded-xl bg-[#FF1492]/25 hover:bg-[#FF1492]/35 text-[#FFD6EC] border border-[#FF1492]/55 text-xs font-bold transition cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#FF1492] hover:bg-[#E01180] text-white border border-[#FF1492] text-xs font-bold transition cursor-pointer"
                     title="Admin Mode Active — click to manage or lock"
                   >
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#FF7AC3]" />
+                    <ShieldCheck className="w-3.5 h-3.5" />
                     <span className="hidden sm:inline">Admin</span>
                   </button>
 
                   <button
                     onClick={() => setShowSqliteModal(true)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#3A0D6B]/80 hover:bg-[#2E0A59] text-xs font-semibold text-purple-100 border border-purple-300/30 transition cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white hover:bg-[#8A2CE2]/10 text-xs font-semibold text-[#8A2CE2] border border-[#8A2CE2]/40 transition cursor-pointer"
                     title="SQLite Database (checkin table & query tool)"
                   >
                     <Database className="w-3.5 h-3.5 text-[#3EE0CF]" />
@@ -1176,19 +1176,19 @@ export function App() {
 
                   <button
                     onClick={() => setShowSaveTournamentModal(true)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#3A0D6B]/80 hover:bg-[#2E0A59] active:scale-95 text-xs font-semibold text-purple-100 border border-purple-300/30 transition cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white hover:bg-[#8A2CE2]/10 active:scale-95 text-xs font-semibold text-[#8A2CE2] border border-[#8A2CE2]/40 transition cursor-pointer"
                     title="Saved Tournaments & Backups"
                   >
-                    <Save className="w-3.5 h-3.5 text-[#3EE0CF]" />
+                    <Save className="w-3.5 h-3.5 text-[#8A2CE2]" />
                     <span className="hidden sm:inline">Save</span>
                   </button>
 
                   <button
                     onClick={() => setEditingDivisionCourts(selectedDivision)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#3A0D6B]/80 hover:bg-[#2E0A59] active:scale-95 text-xs font-semibold text-purple-100 border border-purple-300/30 transition cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white hover:bg-[#8A2CE2]/10 active:scale-95 text-xs font-semibold text-[#8A2CE2] border border-[#8A2CE2]/40 transition cursor-pointer"
                     title="Assign & Edit Courts"
                   >
-                    <Sliders className="w-3.5 h-3.5 text-[#3EE0CF]" />
+                    <Sliders className="w-3.5 h-3.5 text-[#8A2CE2]" />
                     <span>{totalCourtsAvailable} Cts</span>
                   </button>
 
@@ -1197,7 +1197,7 @@ export function App() {
                       setUploadError(null);
                       setShowUploadModal(true);
                     }}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#3EE0CF] hover:bg-[#2FD1C0] active:scale-95 text-xs font-extrabold text-[#260747] transition shadow-2xs cursor-pointer"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#3EE0CF] hover:bg-[#2BCBB9] active:scale-95 text-xs font-extrabold text-white transition shadow-xs cursor-pointer"
                     title="Upload CSV Files"
                   >
                     <Upload className="w-3.5 h-3.5" />
@@ -1206,10 +1206,10 @@ export function App() {
 
                   <button
                     onClick={handleAdminLogout}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#FF1492]/20 hover:bg-[#FF1492]/35 active:scale-95 text-[#FFD6EC] border border-[#FF1492]/50 text-xs font-bold transition cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white hover:bg-[#FF1492] active:scale-95 text-[#FF1492] hover:text-white border border-[#FF1492]/60 text-xs font-bold transition cursor-pointer"
                     title="Log Out of Admin Mode"
                   >
-                    <LogOut className="w-3.5 h-3.5 text-[#FF85C8]" />
+                    <LogOut className="w-3.5 h-3.5" />
                     <span className="hidden sm:inline">Logout</span>
                   </button>
                 </>
@@ -1225,12 +1225,12 @@ export function App() {
               return (
                 <div
                   key={div.division}
-                  className={`inline-flex items-center rounded-xl border transition shrink-0 ${
+                  className={`inline-flex items-center rounded-full border transition shrink-0 ${
                     isSelected
-                      ? 'bg-[#3EE0CF] text-[#260747] border-[#3EE0CF] shadow-xs'
+                      ? 'bg-[#8A2CE2] text-white border-2 border-[#8A2CE2] shadow-xs'
                       : isAllReady
-                      ? 'bg-[#114F4B]/85 text-[#9AF7EE] border-[#3EE0CF]/50 hover:bg-[#114F4B]'
-                      : 'bg-[#3A0D6B]/75 text-purple-100 border-purple-300/30 hover:bg-[#2E0A59]'
+                      ? 'bg-white text-[#8A2CE2] border-2 border-[#3EE0CF] hover:bg-[#3EE0CF]/10'
+                      : 'bg-white text-[#8A2CE2] border border-[#8A2CE2]/35 hover:border-[#8A2CE2]'
                   }`}
                 >
                   <button
@@ -1241,16 +1241,16 @@ export function App() {
                         setSelectedDivision(div.division);
                       }
                     }}
-                    className="px-2.5 py-1.5 text-xs font-extrabold whitespace-nowrap flex items-center gap-1.5 cursor-pointer"
+                    className="px-3 py-1.5 text-xs font-extrabold whitespace-nowrap flex items-center gap-1.5 cursor-pointer"
                   >
                     <span>{div.division}</span>
                     <span
                       className={`px-1.5 py-0.5 rounded-full text-[11px] font-extrabold ${
                         isSelected
-                          ? 'bg-[#260747]/15 text-[#260747]'
+                          ? 'bg-white/20 text-white'
                           : isAllReady
-                          ? 'bg-[#3EE0CF]/25 text-[#CCFBF1]'
-                          : 'bg-white/15 text-purple-100'
+                          ? 'bg-[#3EE0CF] text-white font-extrabold'
+                          : 'bg-[#F8F7F1] text-[#8A2CE2]'
                       }`}
                     >
                       {div.checkedIn}/{div.total}
@@ -1264,10 +1264,12 @@ export function App() {
                         setSelectedDivision(div.division);
                         setEditingDivisionCourts(div.division);
                       }}
-                      className={`mr-1.5 px-2 py-0.5 rounded-lg text-[11px] font-bold flex items-center gap-1 transition cursor-pointer ${
+                      className={`mr-1.5 px-2 py-0.5 rounded-full text-[11px] font-extrabold flex items-center gap-1 transition cursor-pointer ${
                         isSelected
-                          ? 'bg-[#3A0D6B] text-[#3EE0CF] hover:bg-[#2E0A59]'
-                          : 'bg-[#260747]/70 text-[#3EE0CF] hover:bg-[#260747]'
+                          ? 'bg-[#3EE0CF] text-[#2D0859] hover:bg-[#5BE8D9]'
+                          : isAllReady
+                          ? 'bg-[#F8F7F1] text-[#8A2CE2] border border-[#8A2CE2]/20 hover:bg-[#8A2CE2]/10'
+                          : 'bg-[#FF1492]/10 text-[#FF1492] hover:bg-[#FF1492]/20'
                       }`}
                       title={`Edit assigned courts for ${div.division}`}
                     >
@@ -1276,10 +1278,12 @@ export function App() {
                     </button>
                   ) : (
                     <span
-                      className={`mr-1.5 px-2 py-0.5 rounded-lg text-[11px] font-bold flex items-center gap-1 ${
+                      className={`mr-1.5 px-2 py-0.5 rounded-full text-[11px] font-extrabold flex items-center gap-1 ${
                         isSelected
-                          ? 'bg-[#3A0D6B] text-[#3EE0CF]'
-                          : 'bg-[#260747]/70 text-[#3EE0CF]'
+                          ? 'bg-[#3EE0CF] text-[#2D0859]'
+                          : isAllReady
+                          ? 'bg-[#F8F7F1] text-[#8A2CE2] border border-[#8A2CE2]/20'
+                          : 'bg-[#FF1492]/10 text-[#FF1492]'
                       }`}
                       title={`Courts assigned: ${div.courtLabel}`}
                     >
@@ -1293,16 +1297,16 @@ export function App() {
         </div>
 
         {/* Live Check-In Status Bar — Gradient from Red to Green */}
-        <div className="w-full bg-[#2E0A59] px-3 sm:px-4 py-2 border-t border-white/15">
+        <div className="w-full bg-white px-3 sm:px-4 py-2 border-t border-[#8A2CE2]/15">
           <div className="max-w-5xl mx-auto flex items-center justify-between gap-3">
-            <div className="flex items-center gap-1.5 text-xs font-bold text-purple-200 shrink-0">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-[#8A2CE2] shrink-0">
               <span className="w-2 h-2 rounded-full bg-[#3EE0CF] animate-pulse" />
               <span>Check-In:</span>
-              <span className="text-white font-extrabold">{stats.fullTeams}/{stats.totalTeams}</span>
-              <span className="text-purple-300 font-semibold">({stats.progressPct}%)</span>
+              <span className="text-[#FF1492] font-extrabold">{stats.fullTeams}/{stats.totalTeams}</span>
+              <span className="text-[#8A2CE2]/70 font-semibold">({stats.progressPct}%)</span>
             </div>
 
-            <div className="flex-1 max-w-sm sm:max-w-md h-2.5 bg-[#4A1259]/80 rounded-full overflow-hidden border border-[#FF1492]/35 relative shadow-inner">
+            <div className="flex-1 max-w-sm sm:max-w-md h-2.5 bg-[#F8F7F1] rounded-full overflow-hidden border border-[#8A2CE2]/25 relative shadow-inner">
               <div
                 className="h-full bg-gradient-to-r from-red-500 via-amber-400 to-emerald-400 transition-all duration-300 rounded-full shadow-xs"
                 style={{
@@ -1313,27 +1317,27 @@ export function App() {
           </div>
         </div>
 
-        {/* Signature No Attitudes hot-pink to mint divider stripe */}
-        <div className="h-1 w-full bg-gradient-to-r from-[#FF1492] via-[#FF47A8] to-[#3EE0CF]" />
+        {/* Signature No Attitudes hot-pink & mint divider stripe */}
+        <div className="h-1.5 w-full bg-[#FF1492] border-b-2 border-[#3EE0CF]" />
 
         {/* Sticky Search & Filter Subbar */}
-        <div className="bg-white border-b border-[#8A2CE2]/15 text-slate-900 px-3 sm:px-4 py-2 shadow-2xs">
+        <div className="bg-[#F8F7F1] border-b border-[#8A2CE2]/20 text-slate-900 px-3 sm:px-4 py-2.5">
           <div className="max-w-5xl mx-auto flex flex-col sm:flex-row gap-2 items-stretch sm:items-center justify-between">
             {/* Search Input */}
             <div className="relative flex-1">
-              <Search className="w-4 h-4 text-[#8A2CE2] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4 h-4 text-[#FF1492] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 ref={searchInputRef}
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search your name or team name..."
-                className="w-full pl-9 pr-8 py-2 bg-[#F8F7F1] hover:bg-[#F3EBFD]/70 focus:bg-white rounded-xl text-sm font-medium border border-[#8A2CE2]/20 focus:border-[#8A2CE2] focus:outline-none transition"
+                className="w-full pl-9 pr-8 py-2 bg-white rounded-xl text-sm font-medium border border-[#FF1492]/45 focus:border-[#3EE0CF] focus:outline-none transition"
               />
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 rounded-full cursor-pointer"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-[#FF1492] rounded-full cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -1355,10 +1359,10 @@ export function App() {
                   <button
                     key={tab.id}
                     onClick={() => setStatusFilter(tab.id)}
-                    className={`px-2.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer ${
+                    className={`px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition cursor-pointer ${
                       active
-                        ? 'bg-[#8A2CE2] text-white shadow-2xs'
-                        : 'bg-[#F8F7F1] text-[#4E138A] hover:bg-[#EFE6FC] border border-[#8A2CE2]/15'
+                        ? 'bg-[#FF1492] text-white shadow-xs'
+                        : 'bg-white text-[#8A2CE2] border border-[#8A2CE2]/30 hover:border-[#8A2CE2] hover:bg-[#8A2CE2]/5'
                     }`}
                   >
                     {tab.label}
@@ -1369,7 +1373,7 @@ export function App() {
               {isAdmin && (stats.fullTeams > 0 || stats.partialTeams > 0) && (
                 <button
                   onClick={handleClearCheckIns}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-50 text-xs font-semibold text-slate-600 hover:text-rose-600 whitespace-nowrap transition cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white hover:bg-[#FF1492]/10 border border-[#8A2CE2]/25 text-xs font-semibold text-[#8A2CE2] hover:text-[#FF1492] whitespace-nowrap transition cursor-pointer"
                   title="Clear check-ins"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
@@ -1380,7 +1384,7 @@ export function App() {
               {isAdmin && divisionsList.length > 1 && (
                 <button
                   onClick={() => handleRemoveDivision(selectedDivision)}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-50 text-xs font-semibold text-slate-600 hover:text-rose-600 whitespace-nowrap transition cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white hover:bg-[#FF1492]/10 border border-[#8A2CE2]/25 text-xs font-semibold text-[#8A2CE2] hover:text-[#FF1492] whitespace-nowrap transition cursor-pointer"
                   title={`Remove ${selectedDivision} division`}
                 >
                   <Trash2 className="w-3.5 h-3.5" />
@@ -1394,14 +1398,14 @@ export function App() {
       {/* Main Content */}
       <main className="max-w-5xl w-full mx-auto px-3 sm:px-4 py-3.5 sm:py-5 flex-1 space-y-4">
         {uploadSuccessBanner && (
-          <div className="bg-[#4E138A] text-white border border-[#3EE0CF]/40 px-3.5 py-2.5 rounded-2xl shadow-md flex items-center justify-between text-xs sm:text-sm font-medium">
+          <div className="bg-[#8A2CE2] text-white border-2 border-[#3EE0CF] px-3.5 py-2.5 rounded-2xl shadow-md flex items-center justify-between text-xs sm:text-sm font-medium">
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-[#3EE0CF] shrink-0" />
               <span>{uploadSuccessBanner}</span>
             </div>
             <button
               onClick={() => setUploadSuccessBanner(null)}
-              className="text-purple-200 hover:text-white cursor-pointer"
+              className="text-white/80 hover:text-white cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -1435,14 +1439,14 @@ export function App() {
             return (
               <section
                 key={group.groupKey}
-                className="bg-white rounded-2xl border border-[#8A2CE2]/20 shadow-xs overflow-hidden"
+                className="bg-white rounded-2xl border border-[#8A2CE2]/25 shadow-xs overflow-hidden"
               >
                 {/* Pool & Division Group Header */}
                 <div
                   className={`px-3.5 py-2.5 border-b flex items-center justify-between gap-2 ${
                     isPoolComplete
-                      ? 'bg-[#E6FBF8] border-[#3EE0CF]/60'
-                      : 'bg-[#F6F0FD] border-[#8A2CE2]/15'
+                      ? 'bg-[#3EE0CF]/15 border-[#3EE0CF]'
+                      : 'bg-[#F8F7F1] border-[#8A2CE2]/20'
                   }`}
                 >
                   <div className="flex items-center gap-2 flex-wrap min-w-0">
@@ -1467,7 +1471,7 @@ export function App() {
                       </span>
                     )}
 
-                    <span className="font-extrabold text-[#3B0F6E] text-sm sm:text-base">
+                    <span className="font-extrabold text-[#8A2CE2] text-sm sm:text-base">
                       {group.poolName}
                     </span>
 
@@ -1475,14 +1479,14 @@ export function App() {
                       isAdmin ? (
                         <button
                           onClick={() => setEditingDivisionCourts(group.division)}
-                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#5B16A3] hover:bg-[#4A1186] text-white cursor-pointer"
+                          className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#8A2CE2] hover:bg-[#7520C8] text-white cursor-pointer"
                           title="Click to edit division court assignment"
                         >
                           <MapPin className="w-2.5 h-2.5 text-[#3EE0CF]" />
                           <span>Ct {group.courtsLabel}</span>
                         </button>
                       ) : (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#5B16A3] text-white">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#8A2CE2] text-white">
                           <MapPin className="w-2.5 h-2.5 text-[#3EE0CF]" />
                           <span>Ct {group.courtsLabel}</span>
                         </span>
@@ -1492,12 +1496,12 @@ export function App() {
 
                   <div className="shrink-0">
                     {isPoolComplete ? (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#0D9488] text-white">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#3EE0CF] text-[#1D0638]">
                         <Sparkles className="w-3 h-3" />
                         <span>Ready ({poolMeta?.checkedIn}/{poolMeta?.total})</span>
                       </span>
                     ) : (
-                      <span className="text-[11px] font-bold text-[#6B21A8] bg-white px-2.5 py-0.5 rounded-full border border-[#8A2CE2]/20">
+                      <span className="text-[11px] font-bold text-[#8A2CE2] bg-white px-2.5 py-0.5 rounded-full border border-[#8A2CE2]/30">
                         {poolMeta?.checkedIn ?? 0}/{poolMeta?.total ?? group.teams.length} Ready
                       </span>
                     )}
@@ -1516,34 +1520,34 @@ export function App() {
                         key={team.id}
                         className={`p-3.5 sm:p-4 transition-colors relative ${
                           isFull
-                            ? 'bg-[#ECFDF9] hover:bg-[#DCFBF3] border-l-4 border-l-[#14B8A6]'
+                            ? 'bg-[#3EE0CF]/10 hover:bg-[#3EE0CF]/18 border-l-4 border-l-[#3EE0CF]'
                             : isPartial
-                            ? 'bg-amber-50/50 hover:bg-amber-50/75 border-l-4 border-l-amber-400'
-                            : 'bg-rose-50/75 hover:bg-rose-100/75 border-l-4 border-l-[#FF1492]/60'
+                            ? 'bg-amber-50/70 hover:bg-amber-50 border-l-4 border-l-amber-400'
+                            : 'bg-rose-50/85 hover:bg-rose-100/80 border-l-4 border-l-[#FF1492]'
                         }`}
                       >
                         {/* Checked-In Alert Popup directly on top of this team card */}
                         {toastMessage && toastMessage.teamId === team.id && (
-                          <div className="mb-4 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-[#2E0A59] via-[#531596] to-[#0E4F4C] text-white border-2 border-[#3EE0CF] ring-4 ring-[#3EE0CF]/35 shadow-2xl flex items-center justify-between gap-3.5 sm:gap-4 animate-in fade-in zoom-in-95 slide-in-from-top-3 duration-200">
+                          <div className="mb-4 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-[#8A2CE2] via-[#B424C6] to-[#FF1492] text-white border-2 border-[#3EE0CF] ring-4 ring-[#3EE0CF]/40 shadow-2xl flex items-center justify-between gap-3.5 sm:gap-4 animate-in fade-in zoom-in-95 slide-in-from-top-3 duration-200">
                             <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-                              <div className="w-11 h-11 sm:w-13 sm:h-13 rounded-2xl bg-[#3EE0CF]/20 text-[#3EE0CF] flex items-center justify-center shrink-0 border-2 border-[#3EE0CF]/60 shadow-lg shadow-[#3EE0CF]/20">
-                                <CheckCircle2 className="w-6 h-6 sm:w-7 sm:h-7 text-[#3EE0CF]" />
+                              <div className="w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-[#3EE0CF] text-[#3B0F6E] flex items-center justify-center shrink-0 border-2 border-white shadow-md">
+                                <CheckCircle2 className="w-6 h-6 sm:w-7 sm:h-7 text-[#3B0F6E]" />
                               </div>
                               <div className="min-w-0 space-y-1">
                                 <div className="text-base sm:text-lg md:text-xl font-black text-white flex items-center gap-2 flex-wrap leading-tight">
-                                  <span className="text-[#3EE0CF] tracking-wide uppercase text-xs sm:text-sm font-black px-2.5 py-0.5 rounded-lg bg-[#3EE0CF]/15 border border-[#3EE0CF]/55">
+                                  <span className="text-[#2D0859] tracking-wide uppercase text-xs sm:text-sm font-black px-2.5 py-0.5 rounded-full bg-[#3EE0CF]">
                                     Checked-In!
                                   </span>
                                   <span className="text-white drop-shadow-sm">
-                                    Go to Court <span className="text-amber-300 font-extrabold">{team.courts}</span>
+                                    Go to Court <span className="text-amber-200 font-extrabold">{team.courts}</span>
                                   </span>
-                                  <span className="text-[#9AF7EE] font-medium">
+                                  <span className="text-white/95 font-medium">
                                     ({team.poolName})
                                   </span>
                                 </div>
                                 {toastMessage.statusText &&
                                   !toastMessage.statusText.startsWith('Checked-In! Go to Court') && (
-                                    <div className="text-xs sm:text-sm text-[#CCFBF1] font-semibold flex items-center gap-1.5 truncate">
+                                    <div className="text-xs sm:text-sm text-white/95 font-semibold flex items-center gap-1.5 truncate">
                                       <span className="inline-block w-2 h-2 rounded-full bg-[#3EE0CF] animate-pulse shrink-0" />
                                       <span>{toastMessage.statusText}</span>
                                     </div>
@@ -1556,7 +1560,7 @@ export function App() {
                                 e.stopPropagation();
                                 setToastMessage(null);
                               }}
-                              className="p-2 text-purple-200 hover:text-white rounded-xl hover:bg-white/10 transition cursor-pointer shrink-0"
+                              className="p-2 text-white/80 hover:text-white rounded-full hover:bg-white/15 transition cursor-pointer shrink-0"
                               title="Dismiss"
                             >
                               <X className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -1573,7 +1577,7 @@ export function App() {
                                 <span
                                   className={`font-extrabold text-sm sm:text-base leading-snug ${
                                     isFull
-                                      ? 'text-[#0F4C46]'
+                                      ? 'text-[#2E1065]'
                                       : isPartial
                                       ? 'text-amber-950'
                                       : 'text-rose-950'
@@ -1583,19 +1587,19 @@ export function App() {
                                 </span>
 
                                 {isFull && (
-                                  <span className="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-[#CCFBF1] text-[#0F766E]">
+                                  <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-[#3EE0CF]/25 text-[#0B7C71]">
                                     Checked In ✓
                                   </span>
                                 )}
 
                                 {isPartial && (
-                                  <span className="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 text-amber-800">
+                                  <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">
                                     1/2 Here
                                   </span>
                                 )}
 
                                 {!isFull && !isPartial && (
-                                  <span className="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-200">
+                                  <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FF1492]/12 text-[#D40F79] border border-[#FF1492]/30">
                                     Not Checked In
                                   </span>
                                 )}
@@ -1608,10 +1612,10 @@ export function App() {
                               </div>
 
                               <div className="flex items-center gap-1 shrink-0">
-                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-bold bg-[#F8F7F1] text-[#4E138A] border border-[#8A2CE2]/20">
+                                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#F8F7F1] text-[#8A2CE2] border border-[#8A2CE2]/25">
                                   <span>{team.poolName}</span>
-                                  <span className="text-purple-300">•</span>
-                                  <span className="text-[#0F766E] font-extrabold">
+                                  <span className="text-[#8A2CE2]/35">•</span>
+                                  <span className="text-[#FF1492] font-extrabold">
                                     Ct {team.courts}
                                   </span>
                                 </span>
@@ -1622,7 +1626,7 @@ export function App() {
                                       e.stopPropagation();
                                       setEditingTeam(team);
                                     }}
-                                    className="p-1 text-slate-400 hover:text-[#6B21A8] rounded-lg hover:bg-purple-50 transition cursor-pointer"
+                                    className="p-1 text-slate-400 hover:text-[#8A2CE2] rounded-full hover:bg-[#8A2CE2]/10 transition cursor-pointer"
                                     title="Edit team"
                                   >
                                     <Edit3 className="w-3.5 h-3.5" />
@@ -1641,16 +1645,16 @@ export function App() {
                                     e.stopPropagation();
                                     togglePlayerCheckIn(team.id, player.id);
                                   }}
-                                  className={`group flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold border transition active:scale-95 cursor-pointer select-none min-w-0 ${
+                                  className={`group flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold border transition active:scale-95 cursor-pointer select-none min-w-0 ${
                                     player.checkedIn
-                                      ? 'bg-[#0D9488] text-white border-[#0D9488] shadow-2xs'
-                                      : 'bg-white hover:bg-rose-50/80 text-slate-800 border-rose-200/90 shadow-2xs'
+                                      ? 'bg-[#3EE0CF] text-[#1D0638] border-[#2BCBB9] shadow-2xs'
+                                      : 'bg-white hover:bg-[#FF1492]/5 text-slate-800 border-[#FF1492]/35 shadow-2xs'
                                   }`}
                                 >
                                   {player.checkedIn ? (
-                                    <CheckCircle2 className="w-3.5 h-3.5 text-[#CCFBF1] shrink-0" />
+                                    <CheckCircle2 className="w-3.5 h-3.5 text-[#1D0638] shrink-0" />
                                   ) : (
-                                    <Circle className="w-3.5 h-3.5 text-rose-400 group-hover:text-rose-600 shrink-0" />
+                                    <Circle className="w-3.5 h-3.5 text-[#FF1492]/75 group-hover:text-[#FF1492] shrink-0" />
                                   )}
                                   <span className="truncate">{player.name}</span>
                                 </button>
@@ -1666,17 +1670,17 @@ export function App() {
                                 e.stopPropagation();
                                 toggleFullTeamCheckIn(team.id);
                               }}
-                              className={`w-full sm:w-auto min-w-[148px] min-h-[40px] px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer select-none ${
+                              className={`w-full sm:w-auto min-w-[148px] min-h-[40px] px-4 py-2 rounded-full font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer select-none ${
                                 isFull
-                                  ? 'bg-[#CCFBF1] text-[#115E59] hover:bg-[#99F6E4] border border-[#2DD4BF]'
+                                  ? 'bg-[#3EE0CF]/20 text-[#0B7C71] hover:bg-[#3EE0CF]/30 border-2 border-[#3EE0CF]'
                                   : isPartial
                                   ? 'bg-amber-400 hover:bg-amber-300 text-slate-950 shadow-2xs'
-                                  : 'bg-[#8A2CE2] hover:bg-[#7320C5] text-white shadow-2xs'
+                                  : 'bg-[#8A2CE2] hover:bg-[#7520C8] text-white shadow-2xs'
                               }`}
                             >
                               {isFull ? (
                                 <>
-                                  <CheckCircle2 className="w-4 h-4 text-[#0F766E]" />
+                                  <CheckCircle2 className="w-4 h-4 text-[#0B7C71]" />
                                   <span>Checked In ✓</span>
                                 </>
                               ) : (
@@ -1729,7 +1733,7 @@ export function App() {
           <div className="bg-white rounded-3xl max-w-xl w-full p-6 shadow-2xl border border-slate-200 my-8">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
-                <FileSpreadsheet className="w-5 h-5 text-[#0D9488]" />
+                <FileSpreadsheet className="w-5 h-5 text-[#FF1492]" />
                 <h2 className="text-lg font-bold text-slate-900">
                   Load Tournament CSV Files or Folder
                 </h2>
@@ -2086,7 +2090,7 @@ function SaveTournamentModal({
             <button
               type="button"
               onClick={() => onSaveCurrent(nameInput, false)}
-              className="px-4 py-2.5 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-bold transition cursor-pointer whitespace-nowrap flex items-center justify-center gap-1.5"
+              className="px-4 py-2.5 rounded-full bg-[#3EE0CF] hover:bg-[#2BCBB9] text-[#1D0638] text-xs font-extrabold transition cursor-pointer whitespace-nowrap flex items-center justify-center gap-1.5"
             >
               <Save className="w-4 h-4" />
               <span>Save Tournament</span>
@@ -2135,7 +2139,7 @@ function SaveTournamentModal({
                           {item.name}
                         </span>
                         {isCurrent && (
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#0D9488] text-white">
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#3EE0CF] text-[#1D0638]">
                             Active & Auto-Saving
                           </span>
                         )}
@@ -2331,7 +2335,7 @@ function EditDivisionCourtsModal({
                   <span>{d.division}</span>
                   <span
                     className={`px-1.5 py-0.2 rounded text-[10px] ${
-                      active ? 'bg-[#4E138A] text-white' : 'bg-slate-100 text-slate-600'
+                      active ? 'bg-white/25 text-white' : 'bg-slate-100 text-slate-600'
                     }`}
                   >
                     {d.total} teams • Ct {d.courtLabel}
@@ -2446,7 +2450,7 @@ function EditDivisionCourtsModal({
           <button
             type="button"
             onClick={() => onSaveDivisionRange(division, s, e)}
-            className="px-5 py-2.5 rounded-xl bg-[#0D9488] text-white text-xs font-bold hover:bg-[#0F766E] cursor-pointer shadow-xs"
+            className="px-5 py-2.5 rounded-full bg-[#3EE0CF] text-[#1D0638] text-xs font-extrabold hover:bg-[#2BCBB9] cursor-pointer shadow-xs"
           >
             Assign Court {formatCourtRangeLabel(s, e)} to {division}
           </button>
@@ -2714,7 +2718,7 @@ function AdminAccessModal({
         <div className="flex items-center justify-between pb-3 border-b border-slate-100">
           <div className="flex items-center gap-2">
             {isAdmin ? (
-              <ShieldCheck className="w-5 h-5 text-[#0D9488]" />
+              <ShieldCheck className="w-5 h-5 text-[#FF1492]" />
             ) : (
               <Lock className="w-5 h-5 text-[#8A2CE2]" />
             )}
@@ -2841,7 +2845,7 @@ function AdminAccessModal({
 
                     <button
                       type="submit"
-                      className="px-3.5 py-1.5 rounded-lg bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-bold transition cursor-pointer shadow-2xs"
+                      className="px-3.5 py-1.5 rounded-full bg-[#3EE0CF] hover:bg-[#2BCBB9] text-[#1D0638] text-xs font-extrabold transition cursor-pointer shadow-2xs"
                     >
                       Save Password
                     </button>
@@ -2857,7 +2861,7 @@ function AdminAccessModal({
                   onClose();
                   onOpenSqlite();
                 }}
-                className="w-full py-2.5 px-4 rounded-xl bg-[#4E138A] hover:bg-[#3A0D6B] text-white font-bold text-xs flex items-center justify-center gap-2 transition cursor-pointer"
+                className="w-full py-2.5 px-4 rounded-full bg-[#8A2CE2] hover:bg-[#7520C8] text-white font-bold text-xs flex items-center justify-center gap-2 transition cursor-pointer"
               >
                 <Database className="w-4 h-4 text-[#3EE0CF]" />
                 <span>Open SQLite Database Inspector</span>
