@@ -60,12 +60,12 @@ const STORAGE_ADMIN_PASSWORD_KEY = 'no_attitude_admin_password_v1';
 const ADMIN_DEFAULT_PASSWORD = 'admin';
 
 const DIVISION_BADGE_COLORS = [
-  'bg-indigo-100 text-indigo-800 border-indigo-200',
-  'bg-sky-100 text-sky-800 border-sky-200',
-  'bg-purple-100 text-purple-800 border-purple-200',
-  'bg-rose-100 text-rose-800 border-rose-200',
-  'bg-teal-100 text-teal-800 border-teal-200',
-  'bg-orange-100 text-orange-800 border-orange-200',
+  'bg-[#F3E8FF] text-[#6B21A8] border-[#D8B4FE]',
+  'bg-[#E0FBF7] text-[#0F766E] border-[#99F6E4]',
+  'bg-[#FFE4F3] text-[#BE185D] border-[#FBCFE8]',
+  'bg-[#FEF3C7] text-[#B45309] border-[#FDE68A]',
+  'bg-[#E0E7FF] text-[#3730A3] border-[#C7D2FE]',
+  'bg-[#FFEDD5] text-[#C2410C] border-[#FED7AA]',
 ];
 
 export function App() {
@@ -1023,7 +1023,7 @@ export function App() {
 
   return (
     <div
-      className="min-h-screen bg-slate-100 text-slate-900 pb-safe flex flex-col"
+      className="min-h-screen bg-[#F8F7F1] text-slate-900 pb-safe flex flex-col"
       onDragOver={(e) => {
         e.preventDefault();
         setIsDraggingOver(true);
@@ -1080,9 +1080,9 @@ export function App() {
 
       {/* Drag & Drop Overlay */}
       {isDraggingOver && (
-        <div className="fixed inset-0 z-50 bg-emerald-950/80 backdrop-blur-sm flex items-center justify-center p-6">
-          <div className="bg-white rounded-3xl p-10 max-w-md w-full text-center shadow-2xl border-4 border-dashed border-emerald-500">
-            <FolderOpen className="w-16 h-16 text-emerald-600 mx-auto mb-4 animate-bounce" />
+        <div className="fixed inset-0 z-50 bg-[#2E0A59]/80 backdrop-blur-sm flex items-center justify-center p-6">
+          <div className="bg-white rounded-3xl p-10 max-w-md w-full text-center shadow-2xl border-4 border-dashed border-[#3EE0CF]">
+            <FolderOpen className="w-16 h-16 text-[#8A2CE2] mx-auto mb-4 animate-bounce" />
             <h2 className="text-2xl font-bold text-slate-900">
               Drop CSV Files or Folder Here
             </h2>
@@ -1094,32 +1094,32 @@ export function App() {
       )}
 
       {/* Header — Mobile-First Compact Layout */}
-      <header className="bg-slate-900 text-white pt-safe sticky top-0 z-30 shadow-md">
+      <header className="bg-gradient-to-r from-[#4E138A] via-[#6E1FC2] to-[#8A2CE2] text-white pt-safe sticky top-0 z-30 shadow-md">
         <div className="max-w-5xl mx-auto px-3 sm:px-4 pt-2.5 pb-2">
           {/* Row 1: Title on a line by itself */}
-          <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
+          <div className="flex items-center justify-between gap-2 pb-2 border-b border-white/15">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-400 shrink-0">
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#3EE0CF]/20 border border-[#3EE0CF]/50 flex items-center justify-center text-[#3EE0CF] shrink-0">
                 <UserCheck className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
               <div className="min-w-0">
                 <button
                   onClick={() => (isAdmin ? setShowSaveTournamentModal(true) : setShowAdminLoginModal(true))}
-                  className="text-left font-black tracking-tight text-white hover:text-emerald-300 transition flex items-center gap-1.5 cursor-pointer text-base sm:text-xl leading-tight"
+                  className="text-left font-black tracking-tight text-white hover:text-[#3EE0CF] transition flex items-center gap-1.5 cursor-pointer text-base sm:text-xl leading-tight"
                   title={isAdmin ? "Click to rename tournament or save settings" : "Admin Login to Edit Tournament"}
                 >
                   <span className="truncate">{tournamentName}</span>
-                  {isAdmin && <Edit3 className="w-3.5 h-3.5 text-slate-400 shrink-0" />}
+                  {isAdmin && <Edit3 className="w-3.5 h-3.5 text-purple-200 shrink-0" />}
                 </button>
               </div>
             </div>
 
             <div className="flex items-center gap-1.5 shrink-0">
               <span
-                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0"
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#3EE0CF]/20 text-[#9AF7EE] border border-[#3EE0CF]/45 shrink-0"
                 title={`Live Sync Active • SQLite synced (${sqliteRowCount} rows) • Last saved at ${new Date(lastSavedAt).toLocaleTimeString()}`}
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#3EE0CF] animate-pulse" />
                 <span>{liveSyncStatus === 'live' ? 'LIVE' : 'SAVED'}</span>
               </span>
             </div>
@@ -1127,16 +1127,16 @@ export function App() {
 
           {/* Row 2: Roster Stats on Left | Action Controls on Right */}
           <div className="flex items-center justify-between gap-2 pt-2 pb-0.5 flex-wrap sm:flex-nowrap">
-            <div className="flex items-center gap-1.5 text-xs text-slate-400 font-medium">
-              <span className="font-bold text-slate-200">{divisionsList.length} Divs</span>
+            <div className="flex items-center gap-1.5 text-xs text-purple-200 font-medium">
+              <span className="font-bold text-white">{divisionsList.length} Divs</span>
               <span>•</span>
-              <span className="font-bold text-slate-200">{teams.length} Teams</span>
+              <span className="font-bold text-white">{teams.length} Teams</span>
               <span>•</span>
-              <span className="text-emerald-400 font-bold">{totalCourtsAvailable} Courts</span>
+              <span className="text-[#3EE0CF] font-bold">{totalCourtsAvailable} Courts</span>
               {sqliteRowCount > 0 && (
                 <>
                   <span>•</span>
-                  <span className="text-sky-300 font-semibold">SQLite: {sqliteRowCount}</span>
+                  <span className="text-[#FBCFE8] font-semibold">SQLite: {sqliteRowCount}</span>
                 </>
               )}
             </div>
@@ -1147,10 +1147,10 @@ export function App() {
                 /* Player / Viewer View: Only Admin Login Button */
                 <button
                   onClick={() => setShowAdminLoginModal(true)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-xs font-semibold text-slate-200 border border-slate-700 transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#3A0D6B]/85 hover:bg-[#2E0A59] active:scale-95 text-xs font-semibold text-white border border-purple-300/35 transition cursor-pointer"
                   title="Admin Access (Upload CSVs, Courts, Save, SQLite)"
                 >
-                  <Lock className="w-3.5 h-3.5 text-amber-400" />
+                  <Lock className="w-3.5 h-3.5 text-[#3EE0CF]" />
                   <span>Admin</span>
                 </button>
               ) : (
@@ -1158,37 +1158,37 @@ export function App() {
                 <>
                   <button
                     onClick={() => setShowAdminLoginModal(true)}
-                    className="inline-flex items-center gap-1 px-2 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-bold transition cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2 py-1.5 rounded-xl bg-[#FF1492]/25 hover:bg-[#FF1492]/35 text-[#FFD6EC] border border-[#FF1492]/55 text-xs font-bold transition cursor-pointer"
                     title="Admin Mode Active — click to manage or lock"
                   >
-                    <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#FF7AC3]" />
                     <span className="hidden sm:inline">Admin</span>
                   </button>
 
                   <button
                     onClick={() => setShowSqliteModal(true)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-sky-300 border border-sky-800/80 transition cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#3A0D6B]/80 hover:bg-[#2E0A59] text-xs font-semibold text-purple-100 border border-purple-300/30 transition cursor-pointer"
                     title="SQLite Database (checkin table & query tool)"
                   >
-                    <Database className="w-3.5 h-3.5 text-sky-400" />
+                    <Database className="w-3.5 h-3.5 text-[#3EE0CF]" />
                     <span>SQLite ({sqliteRowCount})</span>
                   </button>
 
                   <button
                     onClick={() => setShowSaveTournamentModal(true)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-xs font-semibold text-slate-100 border border-slate-700 transition cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#3A0D6B]/80 hover:bg-[#2E0A59] active:scale-95 text-xs font-semibold text-purple-100 border border-purple-300/30 transition cursor-pointer"
                     title="Saved Tournaments & Backups"
                   >
-                    <Save className="w-3.5 h-3.5 text-emerald-400" />
+                    <Save className="w-3.5 h-3.5 text-[#3EE0CF]" />
                     <span className="hidden sm:inline">Save</span>
                   </button>
 
                   <button
                     onClick={() => setEditingDivisionCourts(selectedDivision)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-xs font-semibold text-slate-100 border border-slate-700 transition cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#3A0D6B]/80 hover:bg-[#2E0A59] active:scale-95 text-xs font-semibold text-purple-100 border border-purple-300/30 transition cursor-pointer"
                     title="Assign & Edit Courts"
                   >
-                    <Sliders className="w-3.5 h-3.5 text-emerald-400" />
+                    <Sliders className="w-3.5 h-3.5 text-[#3EE0CF]" />
                     <span>{totalCourtsAvailable} Cts</span>
                   </button>
 
@@ -1197,7 +1197,7 @@ export function App() {
                       setUploadError(null);
                       setShowUploadModal(true);
                     }}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-xs font-extrabold text-slate-950 transition shadow-2xs cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#3EE0CF] hover:bg-[#2FD1C0] active:scale-95 text-xs font-extrabold text-[#260747] transition shadow-2xs cursor-pointer"
                     title="Upload CSV Files"
                   >
                     <Upload className="w-3.5 h-3.5" />
@@ -1206,10 +1206,10 @@ export function App() {
 
                   <button
                     onClick={handleAdminLogout}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 active:scale-95 text-rose-300 border border-rose-500/40 text-xs font-bold transition cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#FF1492]/20 hover:bg-[#FF1492]/35 active:scale-95 text-[#FFD6EC] border border-[#FF1492]/50 text-xs font-bold transition cursor-pointer"
                     title="Log Out of Admin Mode"
                   >
-                    <LogOut className="w-3.5 h-3.5 text-rose-400" />
+                    <LogOut className="w-3.5 h-3.5 text-[#FF85C8]" />
                     <span className="hidden sm:inline">Logout</span>
                   </button>
                 </>
@@ -1227,10 +1227,10 @@ export function App() {
                   key={div.division}
                   className={`inline-flex items-center rounded-xl border transition shrink-0 ${
                     isSelected
-                      ? 'bg-emerald-500 text-slate-950 border-emerald-400 shadow-xs'
+                      ? 'bg-[#3EE0CF] text-[#260747] border-[#3EE0CF] shadow-xs'
                       : isAllReady
-                      ? 'bg-emerald-950/80 text-emerald-300 border-emerald-700 hover:bg-emerald-900/70'
-                      : 'bg-slate-800/90 text-slate-200 border-slate-700 hover:bg-slate-800'
+                      ? 'bg-[#114F4B]/85 text-[#9AF7EE] border-[#3EE0CF]/50 hover:bg-[#114F4B]'
+                      : 'bg-[#3A0D6B]/75 text-purple-100 border-purple-300/30 hover:bg-[#2E0A59]'
                   }`}
                 >
                   <button
@@ -1247,10 +1247,10 @@ export function App() {
                     <span
                       className={`px-1.5 py-0.5 rounded-full text-[11px] font-extrabold ${
                         isSelected
-                          ? 'bg-slate-950/20 text-slate-950'
+                          ? 'bg-[#260747]/15 text-[#260747]'
                           : isAllReady
-                          ? 'bg-emerald-500/30 text-emerald-200'
-                          : 'bg-slate-700 text-slate-300'
+                          ? 'bg-[#3EE0CF]/25 text-[#CCFBF1]'
+                          : 'bg-white/15 text-purple-100'
                       }`}
                     >
                       {div.checkedIn}/{div.total}
@@ -1266,8 +1266,8 @@ export function App() {
                       }}
                       className={`mr-1.5 px-2 py-0.5 rounded-lg text-[11px] font-bold flex items-center gap-1 transition cursor-pointer ${
                         isSelected
-                          ? 'bg-slate-950 text-emerald-400 hover:bg-slate-800'
-                          : 'bg-slate-950/60 text-emerald-300 hover:bg-slate-950'
+                          ? 'bg-[#3A0D6B] text-[#3EE0CF] hover:bg-[#2E0A59]'
+                          : 'bg-[#260747]/70 text-[#3EE0CF] hover:bg-[#260747]'
                       }`}
                       title={`Edit assigned courts for ${div.division}`}
                     >
@@ -1278,8 +1278,8 @@ export function App() {
                     <span
                       className={`mr-1.5 px-2 py-0.5 rounded-lg text-[11px] font-bold flex items-center gap-1 ${
                         isSelected
-                          ? 'bg-slate-950/80 text-emerald-400'
-                          : 'bg-slate-950/40 text-emerald-300'
+                          ? 'bg-[#3A0D6B] text-[#3EE0CF]'
+                          : 'bg-[#260747]/70 text-[#3EE0CF]'
                       }`}
                       title={`Courts assigned: ${div.courtLabel}`}
                     >
@@ -1293,18 +1293,18 @@ export function App() {
         </div>
 
         {/* Live Check-In Status Bar — Gradient from Red to Green */}
-        <div className="w-full bg-slate-950 px-3 sm:px-4 py-2 border-t border-slate-800/90">
+        <div className="w-full bg-[#2E0A59] px-3 sm:px-4 py-2 border-t border-white/15">
           <div className="max-w-5xl mx-auto flex items-center justify-between gap-3">
-            <div className="flex items-center gap-1.5 text-xs font-bold text-slate-300 shrink-0">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <div className="flex items-center gap-1.5 text-xs font-bold text-purple-200 shrink-0">
+              <span className="w-2 h-2 rounded-full bg-[#3EE0CF] animate-pulse" />
               <span>Check-In:</span>
               <span className="text-white font-extrabold">{stats.fullTeams}/{stats.totalTeams}</span>
-              <span className="text-slate-400 font-semibold">({stats.progressPct}%)</span>
+              <span className="text-purple-300 font-semibold">({stats.progressPct}%)</span>
             </div>
 
-            <div className="flex-1 max-w-sm sm:max-w-md h-2.5 bg-red-950/70 rounded-full overflow-hidden border border-red-900/50 relative shadow-inner">
+            <div className="flex-1 max-w-sm sm:max-w-md h-2.5 bg-[#4A1259]/80 rounded-full overflow-hidden border border-[#FF1492]/35 relative shadow-inner">
               <div
-                className="h-full bg-gradient-to-r from-red-500 via-amber-400 to-emerald-500 transition-all duration-300 rounded-full shadow-xs"
+                className="h-full bg-gradient-to-r from-red-500 via-amber-400 to-emerald-400 transition-all duration-300 rounded-full shadow-xs"
                 style={{
                   width: `${stats.totalTeams ? (stats.fullTeams / stats.totalTeams) * 100 : 0}%`,
                 }}
@@ -1313,19 +1313,22 @@ export function App() {
           </div>
         </div>
 
+        {/* Signature No Attitudes hot-pink to mint divider stripe */}
+        <div className="h-1 w-full bg-gradient-to-r from-[#FF1492] via-[#FF47A8] to-[#3EE0CF]" />
+
         {/* Sticky Search & Filter Subbar */}
-        <div className="bg-white border-b border-slate-200 text-slate-900 px-3 sm:px-4 py-2 shadow-2xs">
+        <div className="bg-white border-b border-[#8A2CE2]/15 text-slate-900 px-3 sm:px-4 py-2 shadow-2xs">
           <div className="max-w-5xl mx-auto flex flex-col sm:flex-row gap-2 items-stretch sm:items-center justify-between">
             {/* Search Input */}
             <div className="relative flex-1">
-              <Search className="w-4 h-4 text-emerald-600 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4 h-4 text-[#8A2CE2] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 ref={searchInputRef}
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search your name or team name..."
-                className="w-full pl-9 pr-8 py-2 bg-slate-100 hover:bg-slate-200/70 focus:bg-white rounded-xl text-sm font-medium border border-slate-200 focus:border-emerald-500 focus:outline-none transition"
+                className="w-full pl-9 pr-8 py-2 bg-[#F8F7F1] hover:bg-[#F3EBFD]/70 focus:bg-white rounded-xl text-sm font-medium border border-[#8A2CE2]/20 focus:border-[#8A2CE2] focus:outline-none transition"
               />
               {searchQuery && (
                 <button
@@ -1354,8 +1357,8 @@ export function App() {
                     onClick={() => setStatusFilter(tab.id)}
                     className={`px-2.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer ${
                       active
-                        ? 'bg-slate-900 text-white shadow-2xs'
-                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                        ? 'bg-[#8A2CE2] text-white shadow-2xs'
+                        : 'bg-[#F8F7F1] text-[#4E138A] hover:bg-[#EFE6FC] border border-[#8A2CE2]/15'
                     }`}
                   >
                     {tab.label}
@@ -1391,14 +1394,14 @@ export function App() {
       {/* Main Content */}
       <main className="max-w-5xl w-full mx-auto px-3 sm:px-4 py-3.5 sm:py-5 flex-1 space-y-4">
         {uploadSuccessBanner && (
-          <div className="bg-emerald-900 text-white px-3.5 py-2.5 rounded-2xl shadow-md flex items-center justify-between text-xs sm:text-sm font-medium">
+          <div className="bg-[#4E138A] text-white border border-[#3EE0CF]/40 px-3.5 py-2.5 rounded-2xl shadow-md flex items-center justify-between text-xs sm:text-sm font-medium">
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-[#3EE0CF] shrink-0" />
               <span>{uploadSuccessBanner}</span>
             </div>
             <button
               onClick={() => setUploadSuccessBanner(null)}
-              className="text-emerald-200 hover:text-white cursor-pointer"
+              className="text-purple-200 hover:text-white cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -1406,8 +1409,8 @@ export function App() {
         )}
 
         {groupedByDivisionAndPool.length === 0 ? (
-          <div className="bg-white rounded-3xl p-8 text-center border border-slate-200 shadow-xs my-4">
-            <Users className="w-10 h-10 text-slate-300 mx-auto mb-2.5" />
+          <div className="bg-white rounded-3xl p-8 text-center border border-[#8A2CE2]/20 shadow-xs my-4">
+            <Users className="w-10 h-10 text-purple-300 mx-auto mb-2.5" />
             <h3 className="text-base font-bold text-slate-800">No Matching Teams</h3>
             <p className="text-xs text-slate-500 mt-1">
               Try clearing your search filter or switching the status tab above.
@@ -1418,7 +1421,7 @@ export function App() {
                   setSearchQuery('');
                   setStatusFilter('all');
                 }}
-                className="mt-3 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition cursor-pointer"
+                className="mt-3 px-4 py-2 rounded-xl bg-[#8A2CE2] text-white text-xs font-semibold hover:bg-[#7320C5] transition cursor-pointer"
               >
                 Reset Search & Filter
               </button>
@@ -1432,14 +1435,14 @@ export function App() {
             return (
               <section
                 key={group.groupKey}
-                className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden"
+                className="bg-white rounded-2xl border border-[#8A2CE2]/20 shadow-xs overflow-hidden"
               >
                 {/* Pool & Division Group Header */}
                 <div
                   className={`px-3.5 py-2.5 border-b flex items-center justify-between gap-2 ${
                     isPoolComplete
-                      ? 'bg-emerald-50/90 border-emerald-200'
-                      : 'bg-slate-50/90 border-slate-200/80'
+                      ? 'bg-[#E6FBF8] border-[#3EE0CF]/60'
+                      : 'bg-[#F6F0FD] border-[#8A2CE2]/15'
                   }`}
                 >
                   <div className="flex items-center gap-2 flex-wrap min-w-0">
@@ -1464,7 +1467,7 @@ export function App() {
                       </span>
                     )}
 
-                    <span className="font-extrabold text-slate-900 text-sm sm:text-base">
+                    <span className="font-extrabold text-[#3B0F6E] text-sm sm:text-base">
                       {group.poolName}
                     </span>
 
@@ -1472,15 +1475,15 @@ export function App() {
                       isAdmin ? (
                         <button
                           onClick={() => setEditingDivisionCourts(group.division)}
-                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-900 hover:bg-slate-800 text-white cursor-pointer"
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#5B16A3] hover:bg-[#4A1186] text-white cursor-pointer"
                           title="Click to edit division court assignment"
                         >
-                          <MapPin className="w-2.5 h-2.5 text-emerald-400" />
+                          <MapPin className="w-2.5 h-2.5 text-[#3EE0CF]" />
                           <span>Ct {group.courtsLabel}</span>
                         </button>
                       ) : (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-900 text-white">
-                          <MapPin className="w-2.5 h-2.5 text-emerald-400" />
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#5B16A3] text-white">
+                          <MapPin className="w-2.5 h-2.5 text-[#3EE0CF]" />
                           <span>Ct {group.courtsLabel}</span>
                         </span>
                       )
@@ -1489,12 +1492,12 @@ export function App() {
 
                   <div className="shrink-0">
                     {isPoolComplete ? (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-600 text-white">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#0D9488] text-white">
                         <Sparkles className="w-3 h-3" />
                         <span>Ready ({poolMeta?.checkedIn}/{poolMeta?.total})</span>
                       </span>
                     ) : (
-                      <span className="text-[11px] font-bold text-slate-600 bg-white px-2.5 py-0.5 rounded-full border border-slate-200">
+                      <span className="text-[11px] font-bold text-[#6B21A8] bg-white px-2.5 py-0.5 rounded-full border border-[#8A2CE2]/20">
                         {poolMeta?.checkedIn ?? 0}/{poolMeta?.total ?? group.teams.length} Ready
                       </span>
                     )}
@@ -1513,35 +1516,35 @@ export function App() {
                         key={team.id}
                         className={`p-3.5 sm:p-4 transition-colors relative ${
                           isFull
-                            ? 'bg-emerald-50/35 hover:bg-emerald-50/55 border-l-4 border-l-emerald-500'
+                            ? 'bg-[#ECFDF9] hover:bg-[#DCFBF3] border-l-4 border-l-[#14B8A6]'
                             : isPartial
-                            ? 'bg-amber-50/40 hover:bg-amber-50/60 border-l-4 border-l-amber-400'
-                            : 'bg-rose-50/70 hover:bg-rose-100/70 border-l-4 border-l-rose-400'
+                            ? 'bg-amber-50/50 hover:bg-amber-50/75 border-l-4 border-l-amber-400'
+                            : 'bg-rose-50/75 hover:bg-rose-100/75 border-l-4 border-l-[#FF1492]/60'
                         }`}
                       >
                         {/* Checked-In Alert Popup directly on top of this team card */}
                         {toastMessage && toastMessage.teamId === team.id && (
-                          <div className="mb-4 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-slate-950 via-slate-900 to-emerald-950 text-white border-2 border-emerald-400 ring-4 ring-emerald-400/30 shadow-2xl flex items-center justify-between gap-3.5 sm:gap-4 animate-in fade-in zoom-in-95 slide-in-from-top-3 duration-200">
+                          <div className="mb-4 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-[#2E0A59] via-[#531596] to-[#0E4F4C] text-white border-2 border-[#3EE0CF] ring-4 ring-[#3EE0CF]/35 shadow-2xl flex items-center justify-between gap-3.5 sm:gap-4 animate-in fade-in zoom-in-95 slide-in-from-top-3 duration-200">
                             <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-                              <div className="w-11 h-11 sm:w-13 sm:h-13 rounded-2xl bg-emerald-500/25 text-emerald-400 flex items-center justify-center shrink-0 border-2 border-emerald-400/60 shadow-lg shadow-emerald-500/20">
-                                <CheckCircle2 className="w-6 h-6 sm:w-7 sm:h-7 text-emerald-400" />
+                              <div className="w-11 h-11 sm:w-13 sm:h-13 rounded-2xl bg-[#3EE0CF]/20 text-[#3EE0CF] flex items-center justify-center shrink-0 border-2 border-[#3EE0CF]/60 shadow-lg shadow-[#3EE0CF]/20">
+                                <CheckCircle2 className="w-6 h-6 sm:w-7 sm:h-7 text-[#3EE0CF]" />
                               </div>
                               <div className="min-w-0 space-y-1">
                                 <div className="text-base sm:text-lg md:text-xl font-black text-white flex items-center gap-2 flex-wrap leading-tight">
-                                  <span className="text-emerald-400 tracking-wide uppercase text-xs sm:text-sm font-black px-2.5 py-0.5 rounded-lg bg-emerald-500/20 border border-emerald-400/50">
+                                  <span className="text-[#3EE0CF] tracking-wide uppercase text-xs sm:text-sm font-black px-2.5 py-0.5 rounded-lg bg-[#3EE0CF]/15 border border-[#3EE0CF]/55">
                                     Checked-In!
                                   </span>
                                   <span className="text-white drop-shadow-sm">
                                     Go to Court <span className="text-amber-300 font-extrabold">{team.courts}</span>
                                   </span>
-                                  <span className="text-emerald-200 font-medium">
+                                  <span className="text-[#9AF7EE] font-medium">
                                     ({team.poolName})
                                   </span>
                                 </div>
                                 {toastMessage.statusText &&
                                   !toastMessage.statusText.startsWith('Checked-In! Go to Court') && (
-                                    <div className="text-xs sm:text-sm text-emerald-200 font-semibold flex items-center gap-1.5 truncate">
-                                      <span className="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                                    <div className="text-xs sm:text-sm text-[#CCFBF1] font-semibold flex items-center gap-1.5 truncate">
+                                      <span className="inline-block w-2 h-2 rounded-full bg-[#3EE0CF] animate-pulse shrink-0" />
                                       <span>{toastMessage.statusText}</span>
                                     </div>
                                   )}
@@ -1553,7 +1556,7 @@ export function App() {
                                 e.stopPropagation();
                                 setToastMessage(null);
                               }}
-                              className="p-2 text-slate-400 hover:text-white rounded-xl hover:bg-white/10 transition cursor-pointer shrink-0"
+                              className="p-2 text-purple-200 hover:text-white rounded-xl hover:bg-white/10 transition cursor-pointer shrink-0"
                               title="Dismiss"
                             >
                               <X className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -1570,7 +1573,7 @@ export function App() {
                                 <span
                                   className={`font-extrabold text-sm sm:text-base leading-snug ${
                                     isFull
-                                      ? 'text-emerald-950'
+                                      ? 'text-[#0F4C46]'
                                       : isPartial
                                       ? 'text-amber-950'
                                       : 'text-rose-950'
@@ -1580,7 +1583,7 @@ export function App() {
                                 </span>
 
                                 {isFull && (
-                                  <span className="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 text-emerald-800">
+                                  <span className="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-[#CCFBF1] text-[#0F766E]">
                                     Checked In ✓
                                   </span>
                                 )}
@@ -1605,10 +1608,10 @@ export function App() {
                               </div>
 
                               <div className="flex items-center gap-1 shrink-0">
-                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-700 border border-slate-200/80">
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-bold bg-[#F8F7F1] text-[#4E138A] border border-[#8A2CE2]/20">
                                   <span>{team.poolName}</span>
-                                  <span className="text-slate-300">•</span>
-                                  <span className="text-emerald-700 font-extrabold">
+                                  <span className="text-purple-300">•</span>
+                                  <span className="text-[#0F766E] font-extrabold">
                                     Ct {team.courts}
                                   </span>
                                 </span>
@@ -1619,7 +1622,7 @@ export function App() {
                                       e.stopPropagation();
                                       setEditingTeam(team);
                                     }}
-                                    className="p-1 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-100 transition cursor-pointer"
+                                    className="p-1 text-slate-400 hover:text-[#6B21A8] rounded-lg hover:bg-purple-50 transition cursor-pointer"
                                     title="Edit team"
                                   >
                                     <Edit3 className="w-3.5 h-3.5" />
@@ -1640,12 +1643,12 @@ export function App() {
                                   }}
                                   className={`group flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold border transition active:scale-95 cursor-pointer select-none min-w-0 ${
                                     player.checkedIn
-                                      ? 'bg-emerald-600 text-white border-emerald-600 shadow-2xs'
-                                      : 'bg-white hover:bg-rose-50/70 text-slate-800 border-rose-200/90 shadow-2xs'
+                                      ? 'bg-[#0D9488] text-white border-[#0D9488] shadow-2xs'
+                                      : 'bg-white hover:bg-rose-50/80 text-slate-800 border-rose-200/90 shadow-2xs'
                                   }`}
                                 >
                                   {player.checkedIn ? (
-                                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-100 shrink-0" />
+                                    <CheckCircle2 className="w-3.5 h-3.5 text-[#CCFBF1] shrink-0" />
                                   ) : (
                                     <Circle className="w-3.5 h-3.5 text-rose-400 group-hover:text-rose-600 shrink-0" />
                                   )}
@@ -1665,20 +1668,20 @@ export function App() {
                               }}
                               className={`w-full sm:w-auto min-w-[148px] min-h-[40px] px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer select-none ${
                                 isFull
-                                  ? 'bg-emerald-100 text-emerald-900 hover:bg-emerald-200 border border-emerald-300'
+                                  ? 'bg-[#CCFBF1] text-[#115E59] hover:bg-[#99F6E4] border border-[#2DD4BF]'
                                   : isPartial
-                                  ? 'bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-2xs'
-                                  : 'bg-slate-900 hover:bg-slate-800 text-white shadow-2xs'
+                                  ? 'bg-amber-400 hover:bg-amber-300 text-slate-950 shadow-2xs'
+                                  : 'bg-[#8A2CE2] hover:bg-[#7320C5] text-white shadow-2xs'
                               }`}
                             >
                               {isFull ? (
                                 <>
-                                  <CheckCircle2 className="w-4 h-4 text-emerald-700" />
+                                  <CheckCircle2 className="w-4 h-4 text-[#0F766E]" />
                                   <span>Checked In ✓</span>
                                 </>
                               ) : (
                                 <>
-                                  <UserCheck className="w-4 h-4 text-emerald-400" />
+                                  <UserCheck className="w-4 h-4 text-[#3EE0CF]" />
                                   <span>Check In Team</span>
                                 </>
                               )}
@@ -1722,11 +1725,11 @@ export function App() {
 
       {/* Upload Multiple CSVs or Folder Modal */}
       {showUploadModal && (
-        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-[#1E063B]/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-white rounded-3xl max-w-xl w-full p-6 shadow-2xl border border-slate-200 my-8">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
-                <FileSpreadsheet className="w-5 h-5 text-emerald-600" />
+                <FileSpreadsheet className="w-5 h-5 text-[#0D9488]" />
                 <h2 className="text-lg font-bold text-slate-900">
                   Load Tournament CSV Files or Folder
                 </h2>
@@ -1764,7 +1767,7 @@ export function App() {
                   onChange={(e) =>
                     setTotalCourtsAvailable(Math.max(1, parseInt(e.target.value, 10) || 18))
                   }
-                  className="w-16 rounded-xl border border-slate-300 px-2.5 py-1.5 text-sm font-bold text-center focus:border-emerald-500 focus:outline-none bg-white"
+                  className="w-16 rounded-xl border border-slate-300 px-2.5 py-1.5 text-sm font-bold text-center focus:border-[#8A2CE2] focus:outline-none bg-white"
                 />
                 <span className="text-xs font-semibold text-slate-600">Courts</span>
               </div>
@@ -1820,9 +1823,9 @@ export function App() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div
                   onClick={() => multiFileInputRef.current?.click()}
-                  className="border-2 border-dashed border-slate-300 hover:border-emerald-500 rounded-2xl p-5 text-center cursor-pointer bg-slate-50 hover:bg-emerald-50/40 transition flex flex-col items-center justify-center"
+                  className="border-2 border-dashed border-slate-300 hover:border-[#8A2CE2] rounded-2xl p-5 text-center cursor-pointer bg-[#F8F7F1] hover:bg-[#F3E8FF]/60 transition flex flex-col items-center justify-center"
                 >
-                  <Upload className="w-8 h-8 text-emerald-600 mb-2" />
+                  <Upload className="w-8 h-8 text-[#8A2CE2] mb-2" />
                   <p className="text-sm font-bold text-slate-800">
                     Select One or Multiple .CSV Files
                   </p>
@@ -1861,7 +1864,7 @@ export function App() {
                     value={pasteDivisionName}
                     onChange={(e) => setPasteDivisionName(e.target.value)}
                     placeholder="e.g., Coed Intermediate, Men's Intermediate"
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold focus:border-emerald-500 focus:outline-none"
+                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold focus:border-[#8A2CE2] focus:outline-none"
                   />
                 </div>
 
@@ -1870,7 +1873,7 @@ export function App() {
                   value={pasteCsvText}
                   onChange={(e) => setPasteCsvText(e.target.value)}
                   placeholder={`Pool Name,Courts,Team Name,Checked In\nPool 1,10,Chris K. / Rudy,\nPool 1,10,Aiden / Michael Canady,`}
-                  className="w-full rounded-xl border border-slate-300 p-3 text-xs font-mono focus:border-emerald-500 focus:outline-none"
+                  className="w-full rounded-xl border border-slate-300 p-3 text-xs font-mono focus:border-[#8A2CE2] focus:outline-none"
                 />
                 <div className="flex items-center justify-between gap-2 pt-1">
                   <button
@@ -1890,7 +1893,7 @@ export function App() {
                     type="button"
                     disabled={!pasteCsvText.trim()}
                     onClick={handlePasteCsvSubmit}
-                    className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-white text-xs font-bold transition cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-[#8A2CE2] hover:bg-[#7320C5] disabled:opacity-40 text-white text-xs font-bold transition cursor-pointer"
                   >
                     Load into "{pasteDivisionName || 'General'}"
                   </button>
@@ -2001,11 +2004,11 @@ function SaveTournamentModal({
   const [nameInput, setNameInput] = useState(tournamentName);
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div className="fixed inset-0 z-50 bg-[#1E063B]/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
       <div className="bg-white rounded-3xl max-w-xl w-full p-6 shadow-2xl border border-slate-200 my-8 space-y-4">
         <div className="flex items-center justify-between pb-3 border-b border-slate-100">
           <div className="flex items-center gap-2">
-            <BookmarkCheck className="w-5 h-5 text-emerald-600" />
+            <BookmarkCheck className="w-5 h-5 text-[#8A2CE2]" />
             <h3 className="text-lg font-bold text-slate-900">
               Save & Manage Tournament
             </h3>
@@ -2078,12 +2081,12 @@ function SaveTournamentModal({
               value={nameInput}
               onChange={(e) => setNameInput(e.target.value)}
               placeholder="e.g., No Attitude Volleyball - Nov 7"
-              className="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:border-emerald-500 focus:outline-none"
+              className="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:border-[#8A2CE2] focus:outline-none"
             />
             <button
               type="button"
               onClick={() => onSaveCurrent(nameInput, false)}
-              className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition cursor-pointer whitespace-nowrap flex items-center justify-center gap-1.5"
+              className="px-4 py-2.5 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-bold transition cursor-pointer whitespace-nowrap flex items-center justify-center gap-1.5"
             >
               <Save className="w-4 h-4" />
               <span>Save Tournament</span>
@@ -2091,7 +2094,7 @@ function SaveTournamentModal({
             <button
               type="button"
               onClick={() => onSaveCurrent(nameInput, true)}
-              className="px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition cursor-pointer whitespace-nowrap"
+              className="px-3.5 py-2.5 rounded-xl bg-[#8A2CE2] hover:bg-[#7320C5] text-white text-xs font-bold transition cursor-pointer whitespace-nowrap"
             >
               Save as Copy
             </button>
@@ -2132,7 +2135,7 @@ function SaveTournamentModal({
                           {item.name}
                         </span>
                         {isCurrent && (
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-600 text-white">
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#0D9488] text-white">
                             Active & Auto-Saving
                           </span>
                         )}
@@ -2154,7 +2157,7 @@ function SaveTournamentModal({
                         <button
                           type="button"
                           onClick={() => onLoadSaved(item)}
-                          className="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer"
+                          className="px-3 py-1.5 rounded-xl bg-[#8A2CE2] hover:bg-[#7320C5] text-white text-xs font-bold cursor-pointer"
                         >
                           Load
                         </button>
@@ -2259,11 +2262,11 @@ function EditDivisionCourtsModal({
   const assignedCount = e - s + 1;
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div className="fixed inset-0 z-50 bg-[#1E063B]/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
       <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 my-8 space-y-4">
         <div className="flex items-center justify-between pb-3 border-b border-slate-100">
           <div className="flex items-center gap-2">
-            <MapPin className="w-5 h-5 text-emerald-600" />
+            <MapPin className="w-5 h-5 text-[#8A2CE2]" />
             <h3 className="text-lg font-bold text-slate-900">
               Assign Courts by Division
             </h3>
@@ -2303,7 +2306,7 @@ function EditDivisionCourtsModal({
               <button
                 type="button"
                 onClick={() => onAutoAssignAll(courtsTotalInput)}
-                className="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition cursor-pointer"
+                className="px-3 py-1.5 rounded-xl bg-[#8A2CE2] hover:bg-[#7320C5] text-white text-xs font-bold transition cursor-pointer"
               >
                 Auto-Assign All
               </button>
@@ -2321,14 +2324,14 @@ function EditDivisionCourtsModal({
                   onClick={() => onSwitchDivision(d.division)}
                   className={`px-2.5 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center gap-1.5 ${
                     active
-                      ? 'bg-emerald-600 text-white border-emerald-600'
-                      : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
+                      ? 'bg-[#8A2CE2] text-white border-[#8A2CE2]'
+                      : 'bg-white text-slate-700 border-slate-200 hover:bg-purple-50'
                   }`}
                 >
                   <span>{d.division}</span>
                   <span
                     className={`px-1.5 py-0.2 rounded text-[10px] ${
-                      active ? 'bg-emerald-800 text-white' : 'bg-slate-100 text-slate-600'
+                      active ? 'bg-[#4E138A] text-white' : 'bg-slate-100 text-slate-600'
                     }`}
                   >
                     {d.total} teams • Ct {d.courtLabel}
@@ -2351,7 +2354,7 @@ function EditDivisionCourtsModal({
               </div>
             </div>
 
-            <div className="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-extrabold text-sm">
+            <div className="px-3 py-1.5 rounded-xl bg-[#E6FBF8] border border-[#3EE0CF]/60 text-[#0F4C46] font-extrabold text-sm">
               Court {formatCourtRangeLabel(s, e)} ({assignedCount} court{assignedCount !== 1 ? 's' : ''})
             </div>
           </div>
@@ -2372,7 +2375,7 @@ function EditDivisionCourtsModal({
                   setStartCourt(val);
                   if (val > endCourt) setEndCourt(val);
                 }}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold focus:border-emerald-500 focus:outline-none"
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold focus:border-[#8A2CE2] focus:outline-none"
               />
             </div>
 
@@ -2389,7 +2392,7 @@ function EditDivisionCourtsModal({
                   const val = Math.max(1, parseInt(e.target.value, 10) || 1);
                   setEndCourt(val);
                 }}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold focus:border-emerald-500 focus:outline-none"
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold focus:border-[#8A2CE2] focus:outline-none"
               />
             </div>
           </div>
@@ -2401,7 +2404,7 @@ function EditDivisionCourtsModal({
                 Tap Courts to Select Range (e.g., tap 1 then tap 7 for Court 1–7):
               </span>
               {rangeAnchor !== null && (
-                <span className="text-xs font-bold text-emerald-600">
+                <span className="text-xs font-bold text-[#8A2CE2]">
                   Now tap end court (started at Court {rangeAnchor})...
                 </span>
               )}
@@ -2418,10 +2421,10 @@ function EditDivisionCourtsModal({
                     onClick={() => handleCourtGridTap(num)}
                     className={`py-2.5 rounded-xl text-xs font-extrabold border transition cursor-pointer ${
                       isEndpoint
-                        ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
+                        ? 'bg-[#8A2CE2] text-white border-[#8A2CE2] shadow-xs'
                         : inRange
-                        ? 'bg-emerald-100 text-emerald-900 border-emerald-300'
-                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                        ? 'bg-[#F3E8FF] text-[#5B16A3] border-[#D8B4FE]'
+                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-purple-50'
                     }`}
                   >
                     Ct {num}
@@ -2443,7 +2446,7 @@ function EditDivisionCourtsModal({
           <button
             type="button"
             onClick={() => onSaveDivisionRange(division, s, e)}
-            className="px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-500 cursor-pointer shadow-xs"
+            className="px-5 py-2.5 rounded-xl bg-[#0D9488] text-white text-xs font-bold hover:bg-[#0F766E] cursor-pointer shadow-xs"
           >
             Assign Court {formatCourtRangeLabel(s, e)} to {division}
           </button>
@@ -2502,7 +2505,7 @@ function EditTeamModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 bg-[#1E063B]/60 backdrop-blur-xs flex items-center justify-center p-4">
       <form
         onSubmit={handleSubmit}
         className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-3.5"
@@ -2525,7 +2528,7 @@ function EditTeamModal({
             list="edit-division-options"
             value={division}
             onChange={(e) => setDivision(e.target.value)}
-            className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold focus:border-emerald-500 focus:outline-none"
+            className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold focus:border-[#8A2CE2] focus:outline-none"
           />
           <datalist id="edit-division-options">
             {existingDivisions.map((d) => (
@@ -2542,7 +2545,7 @@ function EditTeamModal({
             type="text"
             value={rawTeamName}
             onChange={(e) => setRawTeamName(e.target.value)}
-            className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold focus:border-emerald-500 focus:outline-none"
+            className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold focus:border-[#8A2CE2] focus:outline-none"
           />
         </div>
 
@@ -2553,7 +2556,7 @@ function EditTeamModal({
               type="text"
               value={poolName}
               onChange={(e) => setPoolName(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none"
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-[#8A2CE2] focus:outline-none"
             />
           </div>
           <div>
@@ -2562,7 +2565,7 @@ function EditTeamModal({
               type="text"
               value={courts}
               onChange={(e) => setCourts(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none"
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-[#8A2CE2] focus:outline-none"
             />
           </div>
         </div>
@@ -2574,7 +2577,7 @@ function EditTeamModal({
               type="text"
               value={player1Name}
               onChange={(e) => setPlayer1Name(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none"
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-[#8A2CE2] focus:outline-none"
             />
           </div>
 
@@ -2584,7 +2587,7 @@ function EditTeamModal({
               type="text"
               value={player2Name}
               onChange={(e) => setPlayer2Name(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none"
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-[#8A2CE2] focus:outline-none"
             />
           </div>
         </div>
@@ -2598,7 +2601,7 @@ function EditTeamModal({
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             placeholder="e.g., Paid cash, running 5m late, subbed partner..."
-            className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none"
+            className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-[#8A2CE2] focus:outline-none"
           />
         </div>
 
@@ -2621,7 +2624,7 @@ function EditTeamModal({
             </button>
             <button
               type="submit"
-              className="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-500 cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-[#8A2CE2] text-white text-xs font-bold hover:bg-[#7320C5] cursor-pointer"
             >
               Save Changes
             </button>
@@ -2706,14 +2709,14 @@ function AdminAccessModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 bg-[#1E063B]/60 backdrop-blur-xs flex items-center justify-center p-4">
       <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
         <div className="flex items-center justify-between pb-3 border-b border-slate-100">
           <div className="flex items-center gap-2">
             {isAdmin ? (
-              <ShieldCheck className="w-5 h-5 text-emerald-600" />
+              <ShieldCheck className="w-5 h-5 text-[#0D9488]" />
             ) : (
-              <Lock className="w-5 h-5 text-amber-600" />
+              <Lock className="w-5 h-5 text-[#8A2CE2]" />
             )}
             <h3 className="text-lg font-bold text-slate-900">
               {isAdmin ? 'Admin Mode (Active)' : 'Admin Login Required'}
@@ -2783,7 +2786,7 @@ function AdminAccessModal({
                         setPasswordChangeSuccess(null);
                       }}
                       placeholder="Enter new password"
-                      className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold focus:border-emerald-500 focus:outline-none bg-white"
+                      className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold focus:border-[#8A2CE2] focus:outline-none bg-white"
                     />
                   </div>
 
@@ -2800,7 +2803,7 @@ function AdminAccessModal({
                         setPasswordChangeSuccess(null);
                       }}
                       placeholder="Re-type new password"
-                      className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold focus:border-emerald-500 focus:outline-none bg-white"
+                      className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold focus:border-[#8A2CE2] focus:outline-none bg-white"
                     />
                   </div>
 
@@ -2838,7 +2841,7 @@ function AdminAccessModal({
 
                     <button
                       type="submit"
-                      className="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition cursor-pointer shadow-2xs"
+                      className="px-3.5 py-1.5 rounded-lg bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-bold transition cursor-pointer shadow-2xs"
                     >
                       Save Password
                     </button>
@@ -2854,9 +2857,9 @@ function AdminAccessModal({
                   onClose();
                   onOpenSqlite();
                 }}
-                className="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs flex items-center justify-center gap-2 transition cursor-pointer"
+                className="w-full py-2.5 px-4 rounded-xl bg-[#4E138A] hover:bg-[#3A0D6B] text-white font-bold text-xs flex items-center justify-center gap-2 transition cursor-pointer"
               >
-                <Database className="w-4 h-4 text-sky-400" />
+                <Database className="w-4 h-4 text-[#3EE0CF]" />
                 <span>Open SQLite Database Inspector</span>
               </button>
 
@@ -2892,7 +2895,7 @@ function AdminAccessModal({
                   setError(null);
                 }}
                 placeholder="Enter password"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:border-emerald-500 focus:outline-none"
+                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:border-[#8A2CE2] focus:outline-none"
               />
             </div>
 
@@ -2912,7 +2915,7 @@ function AdminAccessModal({
               </button>
               <button
                 type="submit"
-                className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition cursor-pointer shadow-xs flex items-center gap-1.5"
+                className="px-5 py-2.5 rounded-xl bg-[#8A2CE2] hover:bg-[#7320C5] text-white text-xs font-bold transition cursor-pointer shadow-xs flex items-center gap-1.5"
               >
                 <Unlock className="w-4 h-4" />
                 <span>Unlock Admin</span>
@@ -2995,7 +2998,7 @@ function SqliteManagerModal({
   ];
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div className="fixed inset-0 z-50 bg-[#1E063B]/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
       <div className="bg-white rounded-3xl max-w-4xl w-full p-5 sm:p-6 shadow-2xl border border-slate-200 my-6 space-y-4 max-h-[90vh] flex flex-col">
         {/* Header */}
         <div className="flex items-center justify-between pb-3 border-b border-slate-100 shrink-0">
@@ -3071,7 +3074,7 @@ function SqliteManagerModal({
             type="button"
             onClick={() => handleRunQuery(queryText)}
             disabled={isLoading}
-            className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition cursor-pointer shrink-0"
+            className="px-4 py-2 rounded-xl bg-[#8A2CE2] hover:bg-[#7320C5] text-white text-xs font-bold transition cursor-pointer shrink-0"
           >
             {isLoading ? 'Running...' : 'Run SQL'}
           </button>
